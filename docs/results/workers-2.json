@@ -1,0 +1,14 @@
+{
+    "jobs_done": 200,
+    "queue_left": 0,
+    "failed": 0,
+    "drain_seconds": 10.5,
+    "jobs_per_second": 19,
+    "avg_run_ms": 96.8,
+    "avg_wait_s": 5.19,
+    "max_wait_s": 10.41,
+    "per_worker": {
+        "PCMarFaus:111938": "100",
+        "PCMarFaus:111939": "100"
+    }
+}

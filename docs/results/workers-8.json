@@ -1,0 +1,20 @@
+{
+    "jobs_done": 200,
+    "queue_left": 0,
+    "failed": 0,
+    "drain_seconds": 2.74,
+    "jobs_per_second": 73.1,
+    "avg_run_ms": 97.4,
+    "avg_wait_s": 1.28,
+    "max_wait_s": 2.59,
+    "per_worker": {
+        "PCMarFaus:112481": "28",
+        "PCMarFaus:112482": "27",
+        "PCMarFaus:112483": "22",
+        "PCMarFaus:112484": "25",
+        "PCMarFaus:112485": "25",
+        "PCMarFaus:112486": "20",
+        "PCMarFaus:112487": "27",
+        "PCMarFaus:112488": "26"
+    }
+}

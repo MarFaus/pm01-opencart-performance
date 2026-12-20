@@ -1,0 +1,48 @@
+# Стенд: магазин OpenCart, MySQL, Redis и воркеры очереди фоновых задач.
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: opencart
+      MYSQL_USER: oc
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes: [mysql:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+
+  shop:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    image: pm01-opencart:4.1.0.4
+    ports: ["8059:80"]
+    environment: &env
+      DB_HOST: mysql
+      DB_NAME: opencart
+      DB_USER: oc
+      DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+    depends_on:
+      mysql: { condition: service_healthy }
+      redis: { condition: service_started }
+    volumes:
+      - config:/var/www/config
+
+  worker:
+    image: pm01-opencart:4.1.0.4
+    command: ["php", "/opt/queue/worker.php"]
+    environment: *env
+    depends_on: [shop]
+    volumes:
+      - config:/var/www/config
+    deploy:
+      replicas: ${WORKERS:-1}
+    stop_grace_period: 20s
+
+volumes:
+  mysql:
+  config:

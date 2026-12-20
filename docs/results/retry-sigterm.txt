@@ -1,0 +1,18 @@
+$ redis-cli lpush queue:jobs <задача неизвестного типа>
+1
+$ redis-cli llen queue:failed
+1
+$ redis-cli lrange queue:failed 0 -1
+{"id":"bad0000000000001","type":"refund","product_id":101,"queued_at":0,"attempts":3,"error":"\u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u044b\u0439 \u0442\u0438\u043f refund"}
+$ oc-bench enqueue 20 && sleep 0.3 && oc-workers 0   # SIGTERM посреди работы
+воркеров: 0
+$ redis-cli llen queue:jobs
+33
+$ cat /var/log/oc-queue/worker-*.log
+[PCMarFaus:112846] ошибка bad0000000000001: неизвестный тип refund
+[PCMarFaus:112846] остановлен по сигналу, текущая задача завершена
+ ...killed.
+[PCMarFaus:112847] ошибка bad0000000000001: неизвестный тип refund
+[PCMarFaus:112847] ошибка bad0000000000001: неизвестный тип refund
+[PCMarFaus:112847] остановлен по сигналу, текущая задача завершена
+ ...killed.
